@@ -1,0 +1,92 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // المسؤول: مستخدم له مستند باسم الـ UID الخاص به داخل مجموعة admins
+    function isAdmin() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    function dayStart(d) {
+      return timestamp.date(int(d.split('-')[0]), int(d.split('-')[1]), int(d.split('-')[2]));
+    }
+
+    // الأحد (7) إلى الخميس (4)، ولم يبدأ الموعد بعد بتوقيت عُمان (UTC+4)، وخلال 70 يومًا
+    function openDay(d, hour) {
+      return d is string
+        && d.matches('^20[0-9]{2}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$')
+        && dayStart(d).dayOfWeek() in [7, 1, 2, 3, 4]
+        && dayStart(d) + duration.value(hour - 4, 'h') > request.time
+        && dayStart(d) < request.time + duration.value(70, 'd');
+    }
+
+    function text(v, min, max) {
+      return v is string && v.size() >= min && v.size() <= max;
+    }
+
+    // محتوى الموقع: يقرؤه الجميع ويعدّله المسؤول
+    match /site/{doc} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /admins/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+      allow list, write: if false;
+    }
+
+    // ساعات المعمل المحجوزة: عامة وبلا بيانات شخصية.
+    // معرّف المستند هو المعمل_التاريخ_الساعة، فلا يمكن حجز الساعة نفسها مرتين.
+    match /slots/{slotId} {
+      allow read: if true;
+      allow create: if validSlot(slotId, request.resource.data);
+      allow update: if false;
+      allow delete: if isAdmin();
+    }
+
+    function validSlot(slotId, s) {
+      let ref = /databases/$(database)/documents/bookings/$(s.booking);
+      let b = getAfter(ref).data;
+      return s.keys().hasOnly(['lab', 'date', 'hour', 'booking'])
+        && s.hour is int
+        && slotId == s.lab + '_' + s.date + '_' + string(s.hour)
+        && !exists(ref)
+        && b.lab == s.lab && b.date == s.date
+        && s.hour >= b.from && s.hour < b.to;
+    }
+
+    // تفاصيل الحجوزات (الأسماء والهواتف): ينشئها الزائر ولا يقرؤها إلا المسؤول
+    match /bookings/{id} {
+      allow create: if validBooking(id, request.resource.data);
+      allow read: if isAdmin();
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']);
+      allow delete: if isAdmin();
+    }
+
+    function hourHeld(id, b, h) {
+      return h < b.from || h >= b.to
+        || getAfter(/databases/$(database)/documents/slots/$(b.lab + '_' + b.date + '_' + string(h))).data.booking == id;
+    }
+
+    function validBooking(id, b) {
+      return b.keys().hasOnly(['lab', 'labName', 'date', 'from', 'to', 'name', 'org', 'phone',
+                               'count', 'purpose', 'tools', 'status', 'createdAt'])
+        && b.lab is string && b.lab.matches('^[a-z0-9-]{1,40}$')
+        && text(b.labName, 1, 120)
+        && b.from is int && b.to is int
+        && b.from >= 8 && b.to <= 14 && b.from < b.to
+        && openDay(b.date, b.from)
+        && text(b.name, 3, 80) && text(b.org, 2, 120)
+        && b.phone is string && b.phone.matches('^[0-9]{8}$')
+        && b.count is int && b.count >= 1 && b.count <= 200
+        && text(b.purpose, 0, 500)
+        && b.tools is list && b.tools.size() <= 40
+        && b.status == 'confirmed'
+        && b.createdAt == request.time
+        && hourHeld(id, b, 8) && hourHeld(id, b, 9) && hourHeld(id, b, 10)
+        && hourHeld(id, b, 11) && hourHeld(id, b, 12) && hourHeld(id, b, 13);
+    }
+  }
+}

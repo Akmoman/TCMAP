@@ -1,1127 +1,239 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>تكنو ماب | فريق الداخلية للتقنيات الجغرافية</title>
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- Google Fonts (Cairo) -->
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
-
-    <style>
-        body {
-            font-family: 'Cairo', sans-serif;
-        }
-        .gradient-bg {
-            background: linear-gradient(135deg, #0f766e 0%, #0e7490 100%);
-        }
-        .card-hover:hover {
-            transform: translateY(-5px);
-            transition: all 0.3s ease;
-        }
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #f1f1f1; 
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #0e7490; 
-            border-radius: 4px;
-        }
-        .modal {
-            transition: opacity 0.25s ease;
-        }
-        body.modal-active {
-            overflow-x: hidden;
-            overflow-y: visible !important;
-        }
-        .folder-card {
-            transition: all 0.3s ease;
-        }
-        .folder-card:hover {
-            background-color: #f0fdfa; /* teal-50 */
-            border-color: #0d9488; /* teal-600 */
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تكنو ماب | فريق الداخلية للتقنيات الجغرافية</title>
+<meta name="description" content="فريق الداخلية لتطبيق التقنيات الجغرافية: معمل التقنيات الجغرافية وأجهزته، حجز المعمل، شروحات ماب ويندو وجوجل إيرث، أطالس وملفات للتحميل.">
+<meta name="theme-color" content="#0a2350">
+<link rel="icon" href="assets/img/icon.png">
+<link rel="preload" as="image" href="assets/img/dakhiliyah-relief.webp">
+<link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body class="bg-gray-50 text-gray-800">
+<body>
+<svg hidden>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z" /> <path d="M15 5.764v15" /> <path d="M9 3.236v15" /></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /></symbol>
+<symbol id="i-satellite" viewBox="0 0 24 24"><path d="m13.5 6.5-3.148-3.148a1.205 1.205 0 0 0-1.704 0L6.352 5.648a1.205 1.205 0 0 0 0 1.704L9.5 10.5" /> <path d="M16.5 7.5 19 5" /> <path d="m17.5 10.5 3.148 3.148a1.205 1.205 0 0 1 0 1.704l-2.296 2.296a1.205 1.205 0 0 1-1.704 0L13.5 14.5" /> <path d="M9 21a6 6 0 0 0-6-6" /> <path d="M9.352 10.648a1.205 1.205 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.704 0l4.296-4.296a1.205 1.205 0 0 0 0-1.704l-2.296-2.296a1.205 1.205 0 0 0-1.704 0z" /></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M12 6v6l4 2" /></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M10 11v6" /> <path d="M14 11v6" /> <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /> <path d="M3 6h18" /> <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /></symbol>
+<symbol id="i-trophy" viewBox="0 0 24 24"><path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2" /> <path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2" /> <path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3" /> <path d="M4 22h16" /> <path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" /> <path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3" /></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M13.659 22H18a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v11.5" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M8 12v-1" /> <path d="M8 18v-2" /> <path d="M8 7V6" /> <circle cx="8" cy="20" r="2" /></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M15 3h6v6" /> <path d="M10 14 21 3" /> <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><path d="M16 18h6" /> <path d="M16 2v3" /> <path d="M19 15v6" /> <path d="M21 11.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8.3" /> <path d="M3 9h18" /> <path d="M8 2v3" /></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></symbol>
+</svg>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
 
-    <!-- Navbar -->
-    <nav class="bg-white shadow-md sticky top-0 z-50">
-        <div class="container mx-auto px-4 py-2 flex justify-between items-center">
-            <div class="flex items-center space-x-3 space-x-reverse">
-                <!-- Logo with fallback -->
-                <img src="https://storage.googleapis.com/tcmap/%D8%B4%D8%B9%D8%A7%D8%B1%20%D8%A7%D9%84%D9%81%D8%B1%D9%8A%D9%82.jpeg" 
-                     onerror="this.src='https://placehold.co/200x80/0f766e/white?text=TechnoMap'"
-                     alt="شعار تكنو ماب" 
-                     class="h-16 w-auto object-contain rounded-md shadow-sm">
-                <span class="text-xl font-bold text-teal-700 mr-2">تكنو ماب</span>
-            </div>
-            
-            <div class="hidden lg:flex space-x-4 space-x-reverse font-semibold text-gray-600 text-sm">
-                <a href="#home" class="hover:text-teal-600 transition">الرئيسية</a>
-                <a href="#news" class="hover:text-teal-600 transition">المستجدات</a>
-                <a href="#lab" class="hover:text-teal-600 transition">المعمل</a>
-                <a href="#atlases" class="hover:text-teal-600 transition">الأطالس</a> <!-- New Link -->
-                <a href="#team" class="hover:text-teal-600 transition">الفريق</a>
-                <a href="#achievements" class="hover:text-teal-600 transition">الإنجازات</a>
-                <a href="#library" class="hover:text-teal-600 transition">الشروحات</a>
-                <a href="#downloads" class="hover:text-teal-600 transition">تحميلات</a>
-            </div>
-
-            <button id="adminBtn" onclick="toggleAdminLogin()" class="bg-gray-200 hover:bg-gray-300 text-gray-700 px-4 py-2 rounded-lg text-sm transition flex items-center gap-2">
-                <i class="fa-solid fa-lock"></i> <span>إدارة الموقع</span>
-            </button>
-            <div id="adminControls" class="hidden flex items-center gap-2">
-                <button onclick="downloadUpdatedCode()" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm transition flex items-center gap-2 shadow-md animate-bounce">
-                    <i class="fa-solid fa-file-code"></i> <span>حفظ وتنزيل التحديث</span>
-                </button>
-                <button onclick="logout()" class="bg-red-100 hover:bg-red-200 text-red-700 px-4 py-2 rounded-lg text-sm transition flex items-center gap-2">
-                    <i class="fa-solid fa-sign-out"></i> <span>خروج</span>
-                </button>
-            </div>
-        </div>
-        <!-- Mobile Menu (Simplified) -->
-        <div class="lg:hidden flex justify-center py-2 bg-gray-50 border-t text-xs space-x-3 space-x-reverse overflow-x-auto whitespace-nowrap px-2">
-            <a href="#home">الرئيسية</a>
-            <a href="#news">أخبار</a>
-            <a href="#lab">المعمل</a>
-            <a href="#atlases">أطالس</a>
-            <a href="#team">الفريق</a>
-            <a href="#library">فيديو</a>
-            <a href="#downloads">ملفات</a>
-        </div>
+<header class="top" id="top">
+  <div class="wrap top-in">
+    <a href="#home" class="brand"><img src="assets/img/logo.webp" width="800" height="261" alt="تكنو ماب، فريق الداخلية للتقنيات الجغرافية"></a>
+    <nav class="nav" id="nav" aria-label="أقسام الموقع">
+      <a href="#news">المستجدات</a>
+      <a href="#lab">المعمل</a>
+      <a href="#equipment">الأجهزة والأدوات</a>
+      <a href="#library">الشروحات</a>
+      <a href="#atlases">الأطالس</a>
+      <a href="#downloads">التحميلات</a>
+      <a href="#team">الفريق</a>
+      <button type="button" class="nav-admin" data-act="login"><svg class="i"><use href="#i-lock"/></svg>إدارة الموقع</button>
     </nav>
+    <a class="btn gold top-cta" href="#booking">احجز المعمل</a>
+    <button type="button" class="burger" id="burger" aria-label="القائمة" aria-expanded="false" aria-controls="nav"><svg class="i"><use href="#i-menu"/></svg></button>
+  </div>
+</header>
 
-    <!-- Admin Dashboard Header (Visible only to Admin) -->
-    <div id="adminPanel" class="hidden bg-yellow-100 border-b border-yellow-300 p-3 text-center text-yellow-800 font-bold animate-pulse">
-        <div class="flex flex-col md:flex-row justify-center items-center gap-2">
-            <span><i class="fa-solid fa-user-shield ml-2"></i> وضع المسؤول مفعل - التعديلات تحفظ محلياً فقط.</span>
-            <span class="text-sm font-normal bg-yellow-200 px-2 py-1 rounded text-yellow-900">للنشر على GitHub: اضغط زر "حفظ وتنزيل التحديث" بالأعلى وارفع الملف الجديد.</span>
-        </div>
+<div class="adminbar" id="adminbar" hidden>
+  <div class="wrap">
+    <span id="adminMsg"></span>
+    <span class="adminbar-btns">
+      <a class="btn sm light" href="#adminBookings" id="adminBookingsLink">الحجوزات</a>
+      <button type="button" class="btn sm light" data-act="export" id="exportBtn">تنزيل ملف المحتوى</button>
+      <button type="button" class="btn sm ghost" data-act="logout">خروج</button>
+    </span>
+  </div>
+</div>
+
+<main id="main">
+<section class="hero" id="home">
+  <svg class="hero-map" viewBox="0 0 2075 1083" preserveAspectRatio="xMinYMid slice" role="img" aria-label="خريطة تضاريس محافظة الداخلية وولاياتها">
+    <image href="assets/img/dakhiliyah-relief.webp" width="2075" height="1083"/>
+    <g class="places">
+      <g class="peak"><path d="M520 290l13 22h-26z"/><text x="520" y="272">جبل شمس</text></g>
+      <g><circle cx="808" cy="436" r="6"/><text x="808" y="418">الجبل الأخضر</text></g>
+      <g class="main"><circle cx="716" cy="545" r="9"/><text x="716" y="587">نزوى</text></g>
+      <g><circle cx="545" cy="517" r="6"/><text x="545" y="552">بهلاء</text></g>
+      <g><circle cx="534" cy="399" r="6"/><text x="534" y="434">الحمراء</text></g>
+      <g><circle cx="765" cy="650" r="6"/><text x="765" y="685">منح</text></g>
+      <g><circle cx="886" cy="545" r="6"/><text x="886" y="580">إزكي</text></g>
+      <g><circle cx="1041" cy="254" r="6"/><text x="1041" y="236">سمائل</text></g>
+      <g><circle cx="1151" cy="167" r="6"/><text x="1151" y="149">بدبد</text></g>
+      <g><circle cx="714" cy="981" r="6"/><text x="714" y="963">أدم</text></g>
+    </g>
+  </svg>
+  <div class="wrap hero-in">
+    <div class="hero-text">
+      <h1>فريق الداخلية لتطبيق التقنيات الجغرافية</h1>
+      <p>نحو مستقبل رقمي مكاني متطور</p>
+      <div class="row">
+        <a class="btn gold big" href="#booking">احجز زيارة للمعمل</a>
+        <a class="btn outline big" href="#equipment">تصفّح الأجهزة</a>
+      </div>
     </div>
+  </div>
+</section>
 
-    <!-- Hero Section -->
-    <section id="home" class="gradient-bg text-white py-20 relative overflow-hidden">
-        <div class="absolute inset-0 opacity-10">
-            <!-- Decorative Map Pattern (SVG) -->
-            <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-                <defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" stroke-width="1"/></pattern></defs>
-                <rect width="100%" height="100%" fill="url(#grid)" />
-            </svg>
-        </div>
-        <div class="container mx-auto px-4 text-center relative z-10">
-            <h1 class="text-4xl md:text-6xl font-bold mb-6">فريق الداخلية لتطبيق التقنيات الجغرافية</h1>
-            <p class="text-xl md:text-2xl mb-8 opacity-90">نحو مستقبل رقمي مكاني متطور - تكنو ماب</p>
-            <a href="#news" class="bg-white text-teal-700 px-8 py-3 rounded-full font-bold hover:bg-gray-100 transition shadow-lg">
-                استعراض الفعاليات
-            </a>
-        </div>
-    </section>
+<section class="pillars" aria-label="مجالات عمل الفريق">
+  <div class="wrap">
+    <div><svg class="i"><use href="#i-map"/></svg><h2>خرائط تفاعلية</h2><p>تصميم وتحليل الخرائط الرقمية بدقة عالية.</p></div>
+    <div><svg class="i"><use href="#i-users"/></svg><h2>تدريب وتطوير</h2><p>ورش عمل ودورات متخصصة في نظم المعلومات الجغرافية.</p></div>
+    <div><svg class="i"><use href="#i-satellite"/></svg><h2>تقنيات حديثة</h2><p>مواكبة أحدث تقنيات الاستشعار عن بعد.</p></div>
+  </div>
+</section>
 
-    <!-- Stats / Intro -->
-    <div class="container mx-auto px-4 -mt-10 relative z-20">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div class="bg-white p-6 rounded-xl shadow-lg text-center card-hover">
-                <div class="text-teal-600 text-4xl mb-3"><i class="fa-solid fa-map"></i></div>
-                <h3 class="font-bold text-xl mb-2">خرائط تفاعلية</h3>
-                <p class="text-gray-500 text-sm">تصميم وتحليل الخرائط الرقمية بدقة عالية.</p>
-            </div>
-            <div class="bg-white p-6 rounded-xl shadow-lg text-center card-hover">
-                <div class="text-teal-600 text-4xl mb-3"><i class="fa-solid fa-users-gear"></i></div>
-                <h3 class="font-bold text-xl mb-2">تدريب وتطوير</h3>
-                <p class="text-gray-500 text-sm">ورش عمل ودورات متخصصة في نظم المعلومات الجغرافية.</p>
-            </div>
-            <div class="bg-white p-6 rounded-xl shadow-lg text-center card-hover">
-                <div class="text-teal-600 text-4xl mb-3"><i class="fa-solid fa-satellite-dish"></i></div>
-                <h3 class="font-bold text-xl mb-2">تقنيات حديثة</h3>
-                <p class="text-gray-500 text-sm">مواكبة أحدث تقنيات الاستشعار عن بعد.</p>
-            </div>
-        </div>
+<section class="sec" id="news">
+  <div class="wrap">
+    <div class="head"><h2>آخر الأخبار والمستجدات</h2><button type="button" class="btn sm add" data-add="news">إضافة خبر</button></div>
+    <div class="news" id="newsList"></div>
+  </div>
+</section>
+
+<section class="sec lab" id="lab">
+  <div class="wrap lab-grid">
+    <img class="lab-photo" src="assets/img/equipment/2-7.webp" alt="طاولات المعمل وحامل جهاز مساحي وعاكس" width="900" height="675" loading="lazy">
+    <div>
+      <h2>معمل الجغرافيا والتقنيات</h2>
+      <p class="lead">بيئة تعليمية متكاملة لتعزيز الفهم التطبيقي للعلوم الجغرافية، فيها أجهزة تحديد المواقع وأدوات المساحة وبرمجيات نظم المعلومات الجغرافية لخدمة الطلاب والباحثين.</p>
+      <dl class="facts">
+        <div><dt><svg class="i"><use href="#i-clock"/></svg>أوقات الزيارة</dt><dd id="labHours"></dd></div>
+        <div><dt><svg class="i"><use href="#i-pin"/></svg>الموقع</dt><dd id="labLocation"></dd></div>
+      </dl>
+      <div class="row admin-row"><button type="button" class="btn sm add" data-act="editHours">تعديل الأوقات</button><button type="button" class="btn sm add" data-add="labs">إضافة معمل</button><button type="button" class="btn sm add" data-add="labNews">إضافة خبر للمعمل</button></div>
+      <div id="labNews"></div>
     </div>
+  </div>
+</section>
 
-    <!-- News & Updates Section -->
-    <section id="news" class="py-16">
-        <div class="container mx-auto px-4">
-            <div class="flex justify-between items-center mb-10">
-                <h2 class="text-3xl font-bold text-gray-800 border-r-4 border-teal-600 pr-4">آخر الأخبار والمستجدات</h2>
-                <button onclick="openModal('newsModal')" class="admin-only hidden bg-green-600 text-white px-4 py-2 rounded shadow hover:bg-green-700">
-                    <i class="fa-solid fa-plus"></i> إضافة خبر
-                </button>
-            </div>
-            
-            <div id="newsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- News items will be injected here -->
-            </div>
-        </div>
-    </section>
-
-    <!-- Lab Section -->
-    <section id="lab" class="py-16 bg-blue-50">
-        <div class="container mx-auto px-4">
-            <div class="text-center mb-12">
-                <h2 class="text-3xl font-bold text-gray-800 inline-block border-b-4 border-blue-600 pb-2">معمل الجغرافيا والتقنيات</h2>
-                <p class="text-gray-600 mt-4 max-w-2xl mx-auto">بيئة تعليمية متكاملة لتعزيز الفهم التطبيقي للعلوم الجغرافية باستخدام أحدث التقنيات.</p>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
-                <!-- Lab Info -->
-                <div class="bg-white p-6 rounded-xl shadow-md lg:col-span-2">
-                    <div class="flex items-center gap-3 mb-4 border-b pb-3">
-                        <i class="fa-solid fa-circle-info text-blue-600 text-xl"></i>
-                        <h3 class="text-xl font-bold">عن المعمل</h3>
-                    </div>
-                    <p class="text-gray-700 leading-relaxed mb-4">
-                        يوفر المعمل أحدث الأجهزة والمعدات الجغرافية لخدمة الطلاب والباحثين، بما في ذلك أجهزة تحديد المواقع (GPS)، وأدوات المساحة، ونماذج التضاريس، وبرمجيات نظم المعلومات الجغرافية. نسعى لتوفير تجربة تعليمية تفاعلية.
-                    </p>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
-                        <div class="bg-blue-50 p-4 rounded-lg">
-                            <h4 class="font-bold text-blue-800 mb-2"><i class="fa-regular fa-clock"></i> أوقات الزيارة</h4>
-                            <ul class="text-sm text-gray-700 list-disc list-inside" id="labHours">
-                                <li>الأحد - الخميس: 8:00 ص - 2:00 م</li>
-                                <li>يجب حجز موعد مسبق للمجموعات.</li>
-                            </ul>
-                            <button onclick="editLabInfo('hours')" class="admin-only hidden text-xs text-blue-600 underline mt-2">تعديل الأوقات</button>
-                        </div>
-                        <div class="bg-blue-50 p-4 rounded-lg">
-                            <h4 class="font-bold text-blue-800 mb-2"><i class="fa-solid fa-location-dot"></i> الموقع</h4>
-                            <p class="text-sm text-gray-700" id="labLocation">مبنى التدريب - الدور الأول - قاعة 104</p>
-                            <button onclick="editLabInfo('location')" class="admin-only hidden text-xs text-blue-600 underline mt-2">تعديل الموقع</button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Lab News -->
-                <div class="bg-white p-6 rounded-xl shadow-md">
-                    <div class="flex justify-between items-center mb-4 border-b pb-3">
-                        <div class="flex items-center gap-2">
-                            <i class="fa-regular fa-newspaper text-blue-600 text-xl"></i>
-                            <h3 class="text-xl font-bold">أخبار المعمل</h3>
-                        </div>
-                        <button onclick="openModal('labNewsModal')" class="admin-only hidden text-green-600 hover:text-green-800"><i class="fa-solid fa-plus"></i></button>
-                    </div>
-                    <div id="labNewsContainer" class="space-y-4 max-h-80 overflow-y-auto">
-                        <!-- Lab News Items -->
-                    </div>
-                </div>
-            </div>
-
-            <!-- Lab Inventory -->
-            <div class="bg-white rounded-xl shadow-md overflow-hidden">
-                <div class="bg-blue-700 text-white p-4 flex justify-between items-center">
-                    <h3 class="text-xl font-bold"><i class="fa-solid fa-boxes-stacked ml-2"></i> مقتنيات المعمل (للاستعارة)</h3>
-                    <button onclick="openModal('inventoryModal')" class="admin-only hidden bg-white text-blue-700 px-3 py-1 rounded text-sm font-bold hover:bg-blue-50">
-                        <i class="fa-solid fa-plus"></i> إضافة مقتنى
-                    </button>
-                </div>
-                <div class="overflow-x-auto">
-                    <table class="min-w-full divide-y divide-gray-200">
-                        <thead class="bg-gray-50">
-                            <tr>
-                                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">صورة</th>
-                                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">اسم الأداة / الجهاز</th>
-                                <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">الوصف</th>
-                                <th class="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">العدد المتوفر</th>
-                                <th class="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider admin-only hidden">إجراء</th>
-                            </tr>
-                        </thead>
-                        <tbody id="inventoryContainer" class="bg-white divide-y divide-gray-200">
-                            <!-- Inventory Items -->
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- NEW SECTION: Atlases & Maps -->
-    <section id="atlases" class="py-16 bg-white">
-        <div class="container mx-auto px-4">
-            <div class="flex justify-between items-center mb-10">
-                <h2 class="text-3xl font-bold text-gray-800 border-r-4 border-indigo-600 pr-4">الخرائط والأطالس</h2>
-                <button onclick="openModal('atlasModal')" class="admin-only hidden bg-indigo-600 text-white px-4 py-2 rounded shadow hover:bg-indigo-700">
-                    <i class="fa-solid fa-plus"></i> إضافة أطلس
-                </button>
-            </div>
-
-            <div id="atlasesContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-                <!-- Atlas Cards Injected Here -->
-            </div>
-        </div>
-    </section>
-
-    <!-- Team Section -->
-    <section id="team" class="py-16 bg-gray-100">
-        <div class="container mx-auto px-4">
-            <div class="flex justify-between items-center mb-10">
-                <div class="text-center w-full relative">
-                    <h2 class="text-3xl font-bold text-gray-800 inline-block">أعضاء الفريق</h2>
-                    <p class="text-gray-500 mt-2">نخبة من المتخصصين في العلوم الجغرافية</p>
-                </div>
-                <button onclick="openModal('memberModal')" class="admin-only hidden absolute left-4 bg-green-600 text-white px-4 py-2 rounded shadow hover:bg-green-700">
-                    <i class="fa-solid fa-plus"></i> إضافة عضو
-                </button>
-            </div>
-
-            <div id="teamContainer" class="grid grid-cols-2 md:grid-cols-4 gap-6">
-                <!-- Team members injected here -->
-            </div>
-        </div>
-    </section>
-
-    <!-- Videos / Tutorials Section -->
-    <section id="library" class="py-16">
-        <div class="container mx-auto px-4">
-            <div class="flex justify-between items-center mb-10">
-                <h2 class="text-3xl font-bold text-gray-800 border-r-4 border-teal-600 pr-4">المكتبة المرئية والشروحات</h2>
-                <button id="addFolderBtn" onclick="openModal('folderModal')" class="admin-only hidden bg-blue-600 text-white px-4 py-2 rounded shadow hover:bg-blue-700">
-                    <i class="fa-solid fa-folder-plus"></i> مجلد جديد
-                </button>
-                <button id="addVideoBtn" onclick="openModal('videoModal')" class="hidden bg-green-600 text-white px-4 py-2 rounded shadow hover:bg-green-700">
-                    <i class="fa-solid fa-video"></i> إضافة فيديو
-                </button>
-            </div>
-
-            <div id="videoNav" class="hidden mb-6 flex items-center text-lg">
-                <button onclick="backToFolders()" class="text-teal-600 font-bold hover:underline flex items-center">
-                    <i class="fa-solid fa-arrow-right ml-2"></i> المجلدات
-                </button>
-                <span class="mx-3 text-gray-400">/</span>
-                <span id="currentFolderName" class="text-gray-600 font-semibold"></span>
-            </div>
-
-            <div id="videoContainer" class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <!-- Content (Folders or Videos) injected here -->
-            </div>
-        </div>
-    </section>
-
-    <!-- Achievements Section -->
-    <section id="achievements" class="py-16 bg-teal-900 text-white">
-        <div class="container mx-auto px-4">
-            <div class="flex justify-between items-center mb-10">
-                <h2 class="text-3xl font-bold border-r-4 border-yellow-500 pr-4">إنجازات الفريق</h2>
-                <button onclick="openModal('achievementModal')" class="admin-only hidden bg-yellow-600 text-white px-4 py-2 rounded shadow hover:bg-yellow-700">
-                    <i class="fa-solid fa-plus"></i> إضافة إنجاز
-                </button>
-            </div>
-
-            <div id="achievementContainer" class="space-y-4">
-                <!-- Achievements injected here -->
-            </div>
-        </div>
-    </section>
-
-    <!-- Downloads Section -->
-    <section id="downloads" class="py-16">
-        <div class="container mx-auto px-4">
-            <div class="flex justify-between items-center mb-10">
-                <h2 class="text-3xl font-bold text-gray-800 border-r-4 border-teal-600 pr-4">مركز التحميل</h2>
-                <button onclick="openModal('fileModal')" class="admin-only hidden bg-green-600 text-white px-4 py-2 rounded shadow hover:bg-green-700">
-                    <i class="fa-solid fa-plus"></i> إضافة ملف
-                </button>
-            </div>
-
-            <div class="bg-white rounded-xl shadow-lg overflow-hidden border border-gray-200">
-                <table class="min-w-full divide-y divide-gray-200">
-                    <thead class="bg-gray-50">
-                        <tr>
-                            <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">اسم الملف</th>
-                            <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">النوع</th>
-                            <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">التاريخ</th>
-                            <th class="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">تحميل</th>
-                            <th class="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider admin-only hidden">إجراء</th>
-                        </tr>
-                    </thead>
-                    <tbody id="fileContainer" class="bg-white divide-y divide-gray-200">
-                        <!-- Files injected here -->
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="bg-gray-800 text-gray-300 py-10">
-        <div class="container mx-auto px-4 text-center">
-            <div class="flex justify-center items-center gap-3 mb-6">
-                 <div class="w-8 h-8 bg-teal-600 rounded-full flex items-center justify-center text-white text-sm">
-                    <i class="fa-solid fa-map-location-dot"></i>
-                </div>
-                <h3 class="text-xl font-bold text-white">تكنو ماب</h3>
-            </div>
-            <p class="mb-6 max-w-lg mx-auto">فريق الداخلية لتطبيق التقنيات الجغرافية. نسعى لنشر المعرفة وتعزيز استخدام نظم المعلومات الجغرافية في السلطنة.</p>
-            <div class="flex justify-center space-x-6 space-x-reverse mb-8">
-                <a href="#" class="hover:text-teal-400 transition"><i class="fa-brands fa-twitter text-2xl"></i></a>
-                <a href="#" class="hover:text-teal-400 transition"><i class="fa-brands fa-instagram text-2xl"></i></a>
-                <a href="#" class="hover:text-teal-400 transition"><i class="fa-brands fa-youtube text-2xl"></i></a>
-            </div>
-            <div class="border-t border-gray-700 pt-6 text-sm">
-                &copy; 2024 جميع الحقوق محفوظة لفريق تكنو ماب.
-            </div>
-        </div>
-    </footer>
-
-    <!-- MODALS -->
-
-    <!-- Login Modal -->
-    <div id="loginModal" class="modal opacity-0 pointer-events-none fixed w-full h-full top-0 left-0 flex items-center justify-center z-50">
-        <div class="modal-overlay absolute w-full h-full bg-gray-900 opacity-50" onclick="toggleAdminLogin()"></div>
-        <div class="modal-container bg-white w-11/12 md:max-w-md mx-auto rounded shadow-lg z-50 overflow-y-auto p-6">
-            <div class="flex justify-between items-center pb-3">
-                <p class="text-2xl font-bold">تسجيل دخول الإدارة</p>
-                <div class="cursor-pointer z-50" onclick="toggleAdminLogin()"><i class="fa-solid fa-times"></i></div>
-            </div>
-            <div class="mt-4">
-                <label class="block text-gray-700 text-sm font-bold mb-2">كلمة المرور</label>
-                <input type="password" id="adminPassword" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline mb-4" placeholder="أدخل كلمة المرور">
-                <button onclick="checkLogin()" class="bg-teal-600 w-full hover:bg-teal-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">دخول</button>
-                <p id="loginError" class="text-red-500 text-xs mt-2 hidden">كلمة المرور غير صحيحة</p>
-            </div>
-        </div>
+<section class="sec" id="equipment">
+  <div class="wrap">
+    <div class="head"><div><h2>أجهزة المعمل وأدواته</h2><p>اختر ما تحتاجه من الأدوات ليُجهَّز لك مع حجز الزيارة.</p></div><button type="button" class="btn sm add" data-add="inventory">إضافة أداة</button></div>
+    <div class="tools-bar">
+      <div class="chips" id="catChips" role="group" aria-label="تصنيف الأدوات"></div>
+      <label class="search"><svg class="i"><use href="#i-search"/></svg><input type="search" id="toolSearch" placeholder="ابحث عن أداة" aria-label="ابحث عن أداة"></label>
     </div>
+    <div class="tools" id="toolList" aria-live="polite"></div>
+    <p class="note">الصور توضيحية، وقد يختلف طراز الجهاز المتوفر.</p>
+  </div>
+</section>
 
-    <!-- Generic Input Modal (Used for adding items) -->
-    <div id="inputModal" class="modal opacity-0 pointer-events-none fixed w-full h-full top-0 left-0 flex items-center justify-center z-50">
-        <div class="modal-overlay absolute w-full h-full bg-gray-900 opacity-50" onclick="closeModal()"></div>
-        <div class="modal-container bg-white w-11/12 md:max-w-lg mx-auto rounded shadow-lg z-50 overflow-y-auto p-6">
-            <div class="flex justify-between items-center pb-3 border-b mb-4">
-                <p class="text-xl font-bold" id="modalTitle">إضافة جديد</p>
-                <div class="cursor-pointer" onclick="closeModal()"><i class="fa-solid fa-times"></i></div>
-            </div>
-            <div id="modalContent">
-                <!-- Form fields will be injected here via JS -->
-            </div>
+<section class="sec booking" id="booking">
+  <div class="wrap">
+    <div class="head"><div><h2>حجز المعمل</h2><p>المعمل مفتوح من الأحد إلى الخميس، من 8:00 صباحًا إلى 2:00 ظهرًا.</p></div></div>
+    <div class="notice" id="bookingNotice" hidden></div>
+    <div class="book-grid">
+      <div class="panel">
+        <fieldset class="labs"><legend>اختر المعمل</legend><div id="labChoices"></div></fieldset>
+        <div class="week-nav">
+          <button type="button" class="icon-btn" id="weekPrev" aria-label="الأسبوع السابق"><svg class="i"><use href="#i-right"/></svg></button>
+          <strong id="weekLabel" aria-live="polite"></strong>
+          <button type="button" class="icon-btn" id="weekNext" aria-label="الأسبوع التالي"><svg class="i"><use href="#i-left"/></svg></button>
         </div>
+        <div class="days" id="dayTabs"></div>
+        <div class="week" id="week"></div>
+        <ul class="legend"><li><i class="k free"></i>متاح</li><li><i class="k sel"></i>اختيارك</li><li><i class="k busy"></i>محجوز</li><li><i class="k past"></i>انتهى وقته</li></ul>
+      </div>
+      <form class="panel form" id="bookForm" novalidate>
+        <div class="pick" id="pick" aria-live="polite"></div>
+        <div class="two">
+          <label>من الساعة<select id="fFrom" disabled></select></label>
+          <label>إلى الساعة<select id="fTo" disabled></select></label>
+        </div>
+        <label>الاسم الكامل<input id="fName" autocomplete="name" maxlength="80"></label>
+        <label>المدرسة أو الجهة<input id="fOrg" autocomplete="organization" maxlength="120"></label>
+        <div class="two">
+          <label>رقم الهاتف<input id="fPhone" inputmode="tel" autocomplete="tel-national" dir="ltr" maxlength="16" placeholder="9XXXXXXX"></label>
+          <label>عدد الزوار<input id="fCount" type="number" inputmode="numeric" min="1" max="200"></label>
+        </div>
+        <label><span>الغرض من الزيارة <small>اختياري</small></span><textarea id="fPurpose" rows="2" maxlength="500"></textarea></label>
+        <div id="fTools"></div>
+        <p class="err" id="formErr" role="alert"></p>
+        <button class="btn gold big block" id="bookBtn">حفظ الحجز</button>
+        <p class="fine">بياناتك تظهر لإدارة المعمل فقط، ولا يرى الزوار إلا أن الوقت محجوز.</p>
+      </form>
     </div>
+  </div>
+</section>
 
-    <script>
-        // --- Data State Management ---
-        // سيتم استبدال هذا الجزء تلقائياً عند حفظ التحديث
-        // START_INITIAL_DATA
-        const defaultData = {
-    "news": [
-        {
-            "id": 1768556314590,
-            "title": "زيارة بعض اعضاء الفريق لمحافظة ظفار",
-            "content": "نفذ بعض أعضاء فريق مع الفرق المحافظات المجيدة زيارة لمعمل الجغرافيا بمحافظة ظفار ",
-            "date": "2025-12-3",
-            "img": "https://placehold.co/600x400/0f766e/white?text=New+Post"
-        },
-        {
-            "id": 1768556008230,
-            "title": "ملتقى التقنيات الجغرافية الحديثة",
-            "content": "اطلق الفريق ملتقى التقنيات الجغرافية الحديثة بجراند مول نزوى استمر يومين شمل عرض المشاريع الطلابية المجيده وورش تدريبية ",
-            "date": "من ٨ - ١٠ ديسمبر ٢٠٢٥ م",
-            "img": "https://placehold.co/600x400/0f766e/white?text=New+Post"
-        },
-        {
-            "id": 1768555823347,
-            "title": "تنفيذ ورشة عمل لجوجل إيرث وأجهزة الرفع المساحي",
-            "content": "نفذ الفريق بالتعاون مع وحدة إشراف المادة ورشة حول شرح جوجل إيرث وأجهزة الرفع المساحي",
-            "date": "2026-01-6",
-            "img": "https://placehold.co/600x400/0f766e/white?text=New+Post"
-        }
-    ],
-    "lab": {
-        "hours": "الأحد - الخميس: 8:00 ص - 2:00 م\nيجب حجز موعد مسبق للمجموعات.",
-        "location": "مبنى التدريب - الدور الأول - قاعة 104",
-        "news": [],
-        "inventory": [
-            { "id": 1, "name": "جهاز GPS يدوي", "desc": "جهاز جارمن لتحديد المواقع", "count": 5, "img": "https://placehold.co/100x100/eee/333?text=GPS" },
-            { "id": 2, "name": "بوصلة جيولوجية", "desc": "لتحديد الاتجاهات والميل", "count": 10, "img": "https://placehold.co/100x100/eee/333?text=Compass" }
-        ]
-    },
-    "atlases": [
-        {
-            "id": 1768560000000,
-            "title": "أطلس خرائط سلطنة عُمان",
-            "desc": "أطلس شامل يحتوي على خرائط تفصيلية وتاريخية لسلطنة عمان (إصدار 2024)",
-            "url": "https://storage.googleapis.com/tcmap/%D8%A7%D9%94%D8%B7%D9%84%D8%B3%20%D8%B9%D9%8F%D9%85%D8%A7%D9%86.pdf",
-            "img": "https://placehold.co/300x400/0f766e/white?text=Oman+Atlas"
-        }
-    ],
-    "members": [
-        { "id": 1, "name": "د. مسلم بن سالم الحراصي", "role": "رئيس الفريق - مدير دائرة الإشراف", "img": "https://ui-avatars.com/api/?name=Muslim+Alharasi&background=0f766e&color=fff" },
-        { "id": 2, "name": "أ. علي بن خليفة الهنائي", "role": "رئيس قسم الابتكار والأولمبياد", "img": "https://ui-avatars.com/api/?name=Ali+Alhinai&background=0e7490&color=fff" },
-        { "id": 3, "name": "أ. ناصر بن علي العبري", "role": "مشرف أول جغرافيا", "img": "https://ui-avatars.com/api/?name=Nasser+Alabri&background=0d9488&color=fff" },
-        { "id": 4, "name": "أ. خالد بن منصور الرواحي", "role": "مقرر الفريق - مشرف جغرافيا", "img": "https://ui-avatars.com/api/?name=Khalid+Alrawahi&background=14b8a6&color=fff" },
-        { "id": 5, "name": "أ. جمعة بن سعيد الحراصي", "role": "معلم أول جغرافيا", "img": "https://ui-avatars.com/api/?name=Juma+Alharasi&background=0f766e&color=fff" },
-        { "id": 6, "name": "أ. فهد بن محمد الشعيلي", "role": "مساعد مدير مدرسة", "img": "https://ui-avatars.com/api/?name=Fahad+Alshuaili&background=0e7490&color=fff" },
-        { "id": 7, "name": "أ. عبدالله بن خلف الرواحي", "role": "معلم أول جغرافيا", "img": "https://ui-avatars.com/api/?name=Abdullah+Alrawahi&background=0d9488&color=fff" },
-        { "id": 8, "name": "أ. الغالية بنت ناصر الربخية", "role": "معلمة جغرافيا", "img": "https://ui-avatars.com/api/?name=Alghaliya+Alrabkhiya&background=14b8a6&color=fff" },
-        { "id": 9, "name": "أ. ريا بنت سعود العدواني", "role": "معلمة جغرافيا", "img": "https://ui-avatars.com/api/?name=Raya+Aladwani&background=0f766e&color=fff" },
-        { "id": 10, "name": "أ. شذى بنت يوسف الراشدية", "role": "معلمة حاسوب", "img": "https://ui-avatars.com/api/?name=Shatha+Alrashidi&background=0e7490&color=fff" },
-        { "id": 11, "name": "أ. منيرة بنت علي أمبوسعيدية", "role": "أخصائية نظم معلومات جغرافية", "img": "https://ui-avatars.com/api/?name=Munira+Ambusaidi&background=0d9488&color=fff" },
-        { "id": 12, "name": "أ. رحمة بنت سيف العزرية", "role": "معلمة جغرافيا", "img": "https://ui-avatars.com/api/?name=Rahma+Alazri&background=14b8a6&color=fff" },
-        { "id": 13, "name": "أ. أفراح بنت عزيز الحضرمية", "role": "معلمة جغرافيا", "img": "https://ui-avatars.com/api/?name=Afrah+Alhadhrami&background=0f766e&color=fff" }
-    ],
-    "videoFolders": [
-        {
-            "id": 1768546563290,
-            "name": "شرح برنامج ماب ويندو GIS",
-            "videos": [
-                { "id": 1768547024385, "title": "الاحداثيات", "url": "https://storage.googleapis.com/tcmap/%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D9%85%D8%A7%D8%A8%20%D9%88%D9%8A%D9%86%D8%AF%D9%88/%D8%A7%D9%84%D8%A7%D8%AD%D8%AF%D8%A7%D8%AB%D9%8A%D8%A7%D8%AA.mp4", "downloadUrl": "https://storage.googleapis.com/tcmap/%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D9%85%D8%A7%D8%A8%20%D9%88%D9%8A%D9%86%D8%AF%D9%88/%D8%A7%D9%84%D8%A7%D8%AD%D8%AF%D8%A7%D8%AB%D9%8A%D8%A7%D8%AA.mp4", "thumb": "https://placehold.co/400x250/333/fff?text=Video" },
-                { "id": 1768547055849, "title": "الاحرامات", "url": "https://storage.googleapis.com/tcmap/%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D9%85%D8%A7%D8%A8%20%D9%88%D9%8A%D9%86%D8%AF%D9%88/%D8%A7%D9%84%D8%A7%D8%AD%D8%B1%D8%A7%D9%85%D8%A7%D8%AA.mp4", "downloadUrl": "https://storage.googleapis.com/tcmap/%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D9%85%D8%A7%D8%A8%20%D9%88%D9%8A%D9%86%D8%AF%D9%88/%D8%A7%D9%84%D8%A7%D8%AD%D8%B1%D8%A7%D9%85%D8%A7%D8%AA.mp4", "thumb": "https://placehold.co/400x250/333/fff?text=Video" },
-                { "id": 1768547079913, "title": "الاخراج النهائي", "url": "https://storage.googleapis.com/tcmap/%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D9%85%D8%A7%D8%A8%20%D9%88%D9%8A%D9%86%D8%AF%D9%88/%D8%A7%D9%84%D8%A7%D8%AE%D8%B1%D8%A7%D8%AC%20%D8%A7%D9%84%D9%86%D9%87%D8%A7%D9%8A%D9%94%D9%8A.mp4", "downloadUrl": "https://storage.googleapis.com/tcmap/%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D9%85%D8%A7%D8%A8%20%D9%88%D9%8A%D9%86%D8%AF%D9%88/%D8%A7%D9%84%D8%A7%D8%AE%D8%B1%D8%A7%D8%AC%20%D8%A7%D9%84%D9%86%D9%87%D8%A7%D9%8A%D9%94%D9%8A.mp4", "thumb": "https://placehold.co/400x250/333/fff?text=Video" },
-                { "id": 1768547116281, "title": "الاستفسارات", "url": "https://storage.googleapis.com/tcmap/%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D9%85%D8%A7%D8%A8%20%D9%88%D9%8A%D9%86%D8%AF%D9%88/%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%D8%A7%D8%AA.mp4", "downloadUrl": "https://storage.googleapis.com/tcmap/%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D9%85%D8%A7%D8%A8%20%D9%88%D9%8A%D9%86%D8%AF%D9%88/%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%D8%A7%D8%AA.mp4", "thumb": "https://placehold.co/400x250/333/fff?text=Video" },
-                { "id": 1768547144688, "title": "الاشتقاق", "url": "https://storage.googleapis.com/tcmap/%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D9%85%D8%A7%D8%A8%20%D9%88%D9%8A%D9%86%D8%AF%D9%88/%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D9%82%D8%A7%D9%82.mp4", "downloadUrl": "https://storage.googleapis.com/tcmap/%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D9%85%D8%A7%D8%A8%20%D9%88%D9%8A%D9%86%D8%AF%D9%88/%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D9%82%D8%A7%D9%82.mp4", "thumb": "https://placehold.co/400x250/333/fff?text=Video" },
-                { "id": 1768547171489, "title": "الأسماء الجغرافية", "url": "https://storage.googleapis.com/tcmap/%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D9%85%D8%A7%D8%A8%20%D9%88%D9%8A%D9%86%D8%AF%D9%88/%D8%A7%D9%84%D8%A7%D9%94%D8%B3%D9%85%D8%A7%D8%A1%20%D8%A7%D9%84%D8%AC%D8%BA%D8%B1%D8%A7%D9%81%D9%8A%D8%A9.mp4", "downloadUrl": "https://storage.googleapis.com/tcmap/%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D9%85%D8%A7%D8%A8%20%D9%88%D9%8A%D9%86%D8%AF%D9%88/%D8%A7%D9%84%D8%A7%D9%94%D8%B3%D9%85%D8%A7%D8%A1%20%D8%A7%D9%84%D8%AC%D8%BA%D8%B1%D8%A7%D9%81%D9%8A%D8%A9.mp4", "thumb": "https://placehold.co/400x250/333/fff?text=Video" },
-                { "id": 1768547209090, "title": "التعريف بالبرنامج ", "url": "https://storage.googleapis.com/tcmap/%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D9%85%D8%A7%D8%A8%20%D9%88%D9%8A%D9%86%D8%AF%D9%88/%D8%A7%D9%84%D8%AA%D8%B9%D8%B1%D9%8A%D9%81%20%D8%A8%D8%A7%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC.mp4", "downloadUrl": "https://storage.googleapis.com/tcmap/%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D9%85%D8%A7%D8%A8%20%D9%88%D9%8A%D9%86%D8%AF%D9%88/%D8%A7%D9%84%D8%AA%D8%B9%D8%B1%D9%8A%D9%81%20%D8%A8%D8%A7%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC.mp4", "thumb": "https://placehold.co/400x250/333/fff?text=Video" },
-                { "id": 1768547246224, "title": "الخصائص اللونية", "url": "https://storage.googleapis.com/tcmap/%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D9%85%D8%A7%D8%A8%20%D9%88%D9%8A%D9%86%D8%AF%D9%88/%D8%A7%D9%84%D8%AE%D8%B5%D8%A7%D9%8A%D9%94%D8%B5%20%D8%A7%D9%84%D9%84%D9%88%D9%86%D9%8A%D8%A9.mp4", "downloadUrl": "https://storage.googleapis.com/tcmap/%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D9%85%D8%A7%D8%A8%20%D9%88%D9%8A%D9%86%D8%AF%D9%88/%D8%A7%D9%84%D8%AE%D8%B5%D8%A7%D9%8A%D9%94%D8%B5%20%D8%A7%D9%84%D9%84%D9%88%D9%86%D9%8A%D8%A9.mp4", "thumb": "https://placehold.co/400x250/333/fff?text=Video" },
-                { "id": 1768547279688, "title": "القياسات ", "url": "https://storage.googleapis.com/tcmap/%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D9%85%D8%A7%D8%A8%20%D9%88%D9%8A%D9%86%D8%AF%D9%88/%D8%A7%D9%84%D9%82%D9%8A%D8%A7%D8%B3%D8%A7%D8%AA.mp4", "downloadUrl": "https://storage.googleapis.com/tcmap/%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D9%85%D8%A7%D8%A8%20%D9%88%D9%8A%D9%86%D8%AF%D9%88/%D8%A7%D9%84%D9%82%D9%8A%D8%A7%D8%B3%D8%A7%D8%AA.mp4", "thumb": "https://placehold.co/400x250/333/fff?text=Video" },
-                { "id": 1768547306808, "title": "إدراج الطبقات ", "url": "https://storage.googleapis.com/tcmap/%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D9%85%D8%A7%D8%A8%20%D9%88%D9%8A%D9%86%D8%AF%D9%88/%D8%A7%D9%95%D8%AF%D8%B1%D8%A7%D8%AC%20%D8%A7%D9%84%D8%B7%D8%A8%D9%82%D8%A7%D8%AA.mp4", "downloadUrl": "https://storage.googleapis.com/tcmap/%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D9%85%D8%A7%D8%A8%20%D9%88%D9%8A%D9%86%D8%AF%D9%88/%D8%A7%D9%95%D8%AF%D8%B1%D8%A7%D8%AC%20%D8%A7%D9%84%D8%B7%D8%A8%D9%82%D8%A7%D8%AA.mp4", "thumb": "https://placehold.co/400x250/333/fff?text=Video" },
-                { "id": 1768547340272, "title": "تنزيل البرنامج ", "url": "https://storage.googleapis.com/tcmap/%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D9%85%D8%A7%D8%A8%20%D9%88%D9%8A%D9%86%D8%AF%D9%88/%D8%AA%D9%86%D8%B2%D9%8A%D9%84%20%D8%A7%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC.mp4", "downloadUrl": "https://storage.googleapis.com/tcmap/%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D9%85%D8%A7%D8%A8%20%D9%88%D9%8A%D9%86%D8%AF%D9%88/%D8%AA%D9%86%D8%B2%D9%8A%D9%84%20%D8%A7%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC.mp4", "thumb": "https://placehold.co/400x250/333/fff?text=Video" }
-            ]
-        },
-        {
-            "id": 1768546586730,
-            "name": " شرح برنامج جوجل إيرث",
-            "videos": [
-                { "id": 1768547887200, "title": "اجراء القياسات ", "url": "https://storage.googleapis.com/tcmap/%D9%85%D9%82%D8%A7%D8%B7%D8%B9%20%D8%B4%D8%B1%D8%AD%20%D8%AC%D9%88%D8%AC%D9%84%20%D8%A7%D9%8A%D8%B1%D8%AB%20%D9%A2/%D8%A7%D8%AC%D8%B1%D8%A7%D8%A1%20%D8%A7%D9%84%D9%82%D9%8A%D8%A7%D8%B3%D8%A7%D8%AA.mp4", "downloadUrl": "https://storage.googleapis.com/tcmap/%D9%85%D9%82%D8%A7%D8%B7%D8%B9%20%D8%B4%D8%B1%D8%AD%20%D8%AC%D9%88%D8%AC%D9%84%20%D8%A7%D9%8A%D8%B1%D8%AB%20%D9%A2/%D8%A7%D8%AC%D8%B1%D8%A7%D8%A1%20%D8%A7%D9%84%D9%82%D9%8A%D8%A7%D8%B3%D8%A7%D8%AA.mp4", "thumb": "https://placehold.co/400x250/333/fff?text=Video" },
-                { "id": 1768547923727, "title": "الاحداثيات الجغرافية ", "url": "https://storage.googleapis.com/tcmap/%D9%85%D9%82%D8%A7%D8%B7%D8%B9%20%D8%B4%D8%B1%D8%AD%20%D8%AC%D9%88%D8%AC%D9%84%20%D8%A7%D9%8A%D8%B1%D8%AB%20%D9%A2/%D8%A7%D9%84%D8%A7%D8%AD%D8%AF%D8%A7%D8%AB%D9%8A%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AC%D8%BA%D8%B1%D8%A7%D9%81%D9%8A%D8%A9.mp4", "downloadUrl": "https://storage.googleapis.com/tcmap/%D9%85%D9%82%D8%A7%D8%B7%D8%B9%20%D8%B4%D8%B1%D8%AD%20%D8%AC%D9%88%D8%AC%D9%84%20%D8%A7%D9%8A%D8%B1%D8%AB%20%D9%A2/%D8%A7%D9%84%D8%A7%D8%AD%D8%AF%D8%A7%D8%AB%D9%8A%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AC%D8%BA%D8%B1%D8%A7%D9%81%D9%8A%D8%A9.mp4", "thumb": "https://placehold.co/400x250/333/fff?text=Video" },
-                { "id": 1768547948143, "title": "التعرف بادوات البرامج ", "url": "https://storage.googleapis.com/tcmap/%D9%85%D9%82%D8%A7%D8%B7%D8%B9%20%D8%B4%D8%B1%D8%AD%20%D8%AC%D9%88%D8%AC%D9%84%20%D8%A7%D9%8A%D8%B1%D8%AB%20%D9%A2/%D8%A7%D9%84%D8%AA%D8%B9%D8%B1%D9%81%20%D8%A8%D8%A7%D8%AF%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A8%D8%B1%D8%A7%D9%85%D8%AC.mp4", "downloadUrl": "https://storage.googleapis.com/tcmap/%D9%85%D9%82%D8%A7%D8%B7%D8%B9%20%D8%B4%D8%B1%D8%AD%20%D8%AC%D9%88%D8%AC%D9%84%20%D8%A7%D9%8A%D8%B1%D8%AB%20%D9%A2/%D8%A7%D9%84%D8%AA%D8%B9%D8%B1%D9%81%20%D8%A8%D8%A7%D8%AF%D9%88%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A8%D8%B1%D8%A7%D9%85%D8%AC.mp4", "thumb": "https://placehold.co/400x250/333/fff?text=Video" },
-                { "id": 1768547971214, "title": "التغير التاريخي ", "url": "https://storage.googleapis.com/tcmap/%D9%85%D9%82%D8%A7%D8%B7%D8%B9%20%D8%B4%D8%B1%D8%AD%20%D8%AC%D9%88%D8%AC%D9%84%20%D8%A7%D9%8A%D8%B1%D8%AB%20%D9%A2/%D8%A7%D9%84%D8%AA%D8%BA%D9%8A%D8%B1%20%D8%A7%D9%84%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%D9%8A%20.mp4", "downloadUrl": "https://storage.googleapis.com/tcmap/%D9%85%D9%82%D8%A7%D8%B7%D8%B9%20%D8%B4%D8%B1%D8%AD%20%D8%AC%D9%88%D8%AC%D9%84%20%D8%A7%D9%8A%D8%B1%D8%AB%20%D9%A2/%D8%A7%D9%84%D8%AA%D8%BA%D9%8A%D8%B1%20%D8%A7%D9%84%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%D9%8A%20.mp4", "thumb": "https://placehold.co/400x250/333/fff?text=Video" },
-                { "id": 1768547997758, "title": "الجبال ثلاثية الابعاد ", "url": "https://storage.googleapis.com/tcmap/%D9%85%D9%82%D8%A7%D8%B7%D8%B9%20%D8%B4%D8%B1%D8%AD%20%D8%AC%D9%88%D8%AC%D9%84%20%D8%A7%D9%8A%D8%B1%D8%AB%20%D9%A2/%D8%A7%D9%84%D8%AC%D8%A8%D8%A7%D9%84%20%D8%AB%D9%84%D8%A7%D8%AB%D9%8A%D8%A9%20%D8%A7%D9%84%D8%A7%D8%A8%D8%B9%D8%A7%D8%AF.mp4", "downloadUrl": "https://storage.googleapis.com/tcmap/%D9%85%D9%82%D8%A7%D8%B7%D8%B9%20%D8%B4%D8%B1%D8%AD%20%D8%AC%D9%88%D8%AC%D9%84%20%D8%A7%D9%8A%D8%B1%D8%AB%20%D9%A2/%D8%A7%D9%84%D8%AC%D8%A8%D8%A7%D9%84%20%D8%AB%D9%84%D8%A7%D8%AB%D9%8A%D8%A9%20%D8%A7%D9%84%D8%A7%D8%A8%D8%B9%D8%A7%D8%AF.mp4", "thumb": "https://placehold.co/400x250/333/fff?text=Video" },
-                { "id": 1768548023342, "title": "الطبقات ", "url": "https://storage.googleapis.com/tcmap/%D9%85%D9%82%D8%A7%D8%B7%D8%B9%20%D8%B4%D8%B1%D8%AD%20%D8%AC%D9%88%D8%AC%D9%84%20%D8%A7%D9%8A%D8%B1%D8%AB%20%D9%A2/%D8%A7%D9%84%D8%B7%D8%A8%D9%82%D8%A7%D8%AA.mov", "downloadUrl": "https://storage.googleapis.com/tcmap/%D9%85%D9%82%D8%A7%D8%B7%D8%B9%20%D8%B4%D8%B1%D8%AD%20%D8%AC%D9%88%D8%AC%D9%84%20%D8%A7%D9%8A%D8%B1%D8%AB%20%D9%A2/%D8%A7%D9%84%D8%B7%D8%A8%D9%82%D8%A7%D8%AA.mov", "thumb": "https://placehold.co/400x250/333/fff?text=Video" },
-                { "id": 1768548053478, "title": "الفضاء ", "url": "https://storage.googleapis.com/tcmap/%D9%85%D9%82%D8%A7%D8%B7%D8%B9%20%D8%B4%D8%B1%D8%AD%20%D8%AC%D9%88%D8%AC%D9%84%20%D8%A7%D9%8A%D8%B1%D8%AB%20%D9%A2/%D8%A7%D9%84%D9%81%D8%B6%D8%A7%D8%A1.mov", "downloadUrl": "https://storage.googleapis.com/tcmap/%D9%85%D9%82%D8%A7%D8%B7%D8%B9%20%D8%B4%D8%B1%D8%AD%20%D8%AC%D9%88%D8%AC%D9%84%20%D8%A7%D9%8A%D8%B1%D8%AB%20%D9%A2/%D8%A7%D9%84%D9%81%D8%B6%D8%A7%D8%A1.mov", "thumb": "https://placehold.co/400x250/333/fff?text=Video" },
-                { "id": 1768548082501, "title": "الكثبان الرملية ", "url": "https://storage.googleapis.com/tcmap/%D9%85%D9%82%D8%A7%D8%B7%D8%B9%20%D8%B4%D8%B1%D8%AD%20%D8%AC%D9%88%D8%AC%D9%84%20%D8%A7%D9%8A%D8%B1%D8%AB%20%D9%A2/%D8%A7%D9%84%D9%83%D8%AB%D8%A8%D8%A7%D9%86%20%D8%A7%D9%84%D8%B1%D9%85%D9%84%D9%8A%D8%A9.mov", "downloadUrl": "https://storage.googleapis.com/tcmap/%D9%85%D9%82%D8%A7%D8%B7%D8%B9%20%D8%B4%D8%B1%D8%AD%20%D8%AC%D9%88%D8%AC%D9%84%20%D8%A7%D9%8A%D8%B1%D8%AB%20%D9%A2/%D8%A7%D9%84%D9%83%D8%AB%D8%A8%D8%A7%D9%86%20%D8%A7%D9%84%D8%B1%D9%85%D9%84%D9%8A%D8%A9.mov", "thumb": "https://placehold.co/400x250/333/fff?text=Video" },
-                { "id": 1768548108916, "title": "المباني والتجول الافتراضي ", "url": "https://storage.googleapis.com/tcmap/%D9%85%D9%82%D8%A7%D8%B7%D8%B9%20%D8%B4%D8%B1%D8%AD%20%D8%AC%D9%88%D8%AC%D9%84%20%D8%A7%D9%8A%D8%B1%D8%AB%20%D9%A2/%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D9%86%D9%8A%20%D9%88%D8%A7%D9%84%D8%AA%D8%AC%D9%88%D9%84%20%D8%A7%D9%84%D8%A7%D9%81%D8%AA%D8%B1%D8%A7%D8%B6%D9%8A.mp4", "downloadUrl": "https://storage.googleapis.com/tcmap/%D9%85%D9%82%D8%A7%D8%B7%D8%B9%20%D8%B4%D8%B1%D8%AD%20%D8%AC%D9%88%D8%AC%D9%84%20%D8%A7%D9%8A%D8%B1%D8%AB%20%D9%A2/%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D9%86%D9%8A%20%D9%88%D8%A7%D9%84%D8%AA%D8%AC%D9%88%D9%84%20%D8%A7%D9%84%D8%A7%D9%81%D8%AA%D8%B1%D8%A7%D8%B6%D9%8A.mp4", "thumb": "https://placehold.co/400x250/333/fff?text=Video" },
-                { "id": 1768548157228, "title": "المرواح والدلتاوات ", "url": "https://storage.googleapis.com/tcmap/%D9%85%D9%82%D8%A7%D8%B7%D8%B9%20%D8%B4%D8%B1%D8%AD%20%D8%AC%D9%88%D8%AC%D9%84%20%D8%A7%D9%8A%D8%B1%D8%AB%20%D9%A2/%D8%A7%D9%84%D9%85%D8%B1%D9%88%D8%A7%D8%AD%20%D9%88%D8%A7%D9%84%D8%AF%D9%84%D8%AA%D8%A7%D9%88%D8%A7%D8%AA%20.mov", "downloadUrl": "https://storage.googleapis.com/tcmap/%D9%85%D9%82%D8%A7%D8%B7%D8%B9%20%D8%B4%D8%B1%D8%AD%20%D8%AC%D9%88%D8%AC%D9%84%20%D8%A7%D9%8A%D8%B1%D8%AB%20%D9%A2/%D8%A7%D9%84%D9%85%D8%B1%D9%88%D8%A7%D8%AD%20%D9%88%D8%A7%D9%84%D8%AF%D9%84%D8%AA%D8%A7%D9%88%D8%A7%D8%AA%20.mov", "thumb": "https://placehold.co/400x250/333/fff?text=Video" },
-                { "id": 1768548185299, "title": "تثبيت البرنامج ", "url": "https://storage.googleapis.com/tcmap/%D9%85%D9%82%D8%A7%D8%B7%D8%B9%20%D8%B4%D8%B1%D8%AD%20%D8%AC%D9%88%D8%AC%D9%84%20%D8%A7%D9%8A%D8%B1%D8%AB%20%D9%A2/%D8%AA%D8%AB%D8%A8%D9%8A%D8%AA%20%D8%A7%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC.mp4", "downloadUrl": "https://storage.googleapis.com/tcmap/%D9%85%D9%82%D8%A7%D8%B7%D8%B9%20%D8%B4%D8%B1%D8%AD%20%D8%AC%D9%88%D8%AC%D9%84%20%D8%A7%D9%8A%D8%B1%D8%AB%20%D9%A2/%D8%AA%D8%AB%D8%A8%D9%8A%D8%AA%20%D8%A7%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC.mp4", "thumb": "https://placehold.co/400x250/333/fff?text=Video" },
-                { "id": 1768548221003, "title": "تسجيل جولة ", "url": "https://storage.googleapis.com/tcmap/%D9%85%D9%82%D8%A7%D8%B7%D8%B9%20%D8%B4%D8%B1%D8%AD%20%D8%AC%D9%88%D8%AC%D9%84%20%D8%A7%D9%8A%D8%B1%D8%AB%20%D9%A2/%D8%AA%D8%B3%D8%AC%D9%8A%D9%84%20%D8%AC%D9%88%D9%84%D8%A9.mov", "downloadUrl": "https://storage.googleapis.com/tcmap/%D9%85%D9%82%D8%A7%D8%B7%D8%B9%20%D8%B4%D8%B1%D8%AD%20%D8%AC%D9%88%D8%AC%D9%84%20%D8%A7%D9%8A%D8%B1%D8%AB%20%D9%A2/%D8%AA%D8%B3%D8%AC%D9%8A%D9%84%20%D8%AC%D9%88%D9%84%D8%A9.mov", "thumb": "https://placehold.co/400x250/333/fff?text=Video" },
-                { "id": 1768548242827, "title": "مظاهر سطح الارض ", "url": "https://storage.googleapis.com/tcmap/%D9%85%D9%82%D8%A7%D8%B7%D8%B9%20%D8%B4%D8%B1%D8%AD%20%D8%AC%D9%88%D8%AC%D9%84%20%D8%A7%D9%8A%D8%B1%D8%AB%20%D9%A2/%D9%85%D8%B8%D8%A7%D9%87%D8%B1%20%D8%B3%D8%B7%D8%AD%20%D8%A7%D9%84%D8%A7%D8%B1%D8%B6.mov", "downloadUrl": "https://storage.googleapis.com/tcmap/%D9%85%D9%82%D8%A7%D8%B7%D8%B9%20%D8%B4%D8%B1%D8%AD%20%D8%AC%D9%88%D8%AC%D9%84%20%D8%A7%D9%8A%D8%B1%D8%AB%20%D9%A2/%D9%85%D8%B8%D8%A7%D9%87%D8%B1%20%D8%B3%D8%B7%D8%AD%20%D8%A7%D9%84%D8%A7%D8%B1%D8%B6.mov", "thumb": "https://placehold.co/400x250/333/fff?text=Video" }
-            ]
-        }
-    ],
-    "achievements": [
-        {
-            "id": 1768556527225,
-            "title": "حصول الفريق على المركز الثاني على مستوى السلطنة للفرق المجيدة للعام الدراسي ٢٠٢٤ -٢٠٢٥ م"
-        }
-    ],
-    "files": [
-        {
-            "id": 1768554609492,
-            "name": "بيانات (داتا شيب )",
-            "type": "OTHER",
-            "date": "2026-01-16",
-            "url": "https://storage.googleapis.com/tcmap/Exercises%202015.zip"
-        },
-        {
-            "id": 1768554572204,
-            "name": "تثبيت برنامج ماب ويندو",
-            "type": "OTHER",
-            "date": "2026-01-16",
-            "url": "https://storage.googleapis.com/tcmap/Setup%20MapwindosGis.zip"
-        },
-        {
-            "id": 1768554269877,
-            "name": "المشاريع الطلابية لمحافظة الداخلية",
-            "type": "PDF",
-            "date": "2026-01-16",
-            "url": "https://storage.googleapis.com/tcmap/%D9%85%D8%B4%D8%A7%D8%B1%D9%8A%D8%B9%20%D8%A7%D9%84%D8%AF%D8%A7%D8%AE%D9%84%D9%8A%D8%A9.pdf"
-        },
-        {
-            "id": 1768546760897,
-            "name": "كتاب دليل جوجل إرث",
-            "type": "PDF",
-            "date": "2026-01-16",
-            "url": "https://storage.googleapis.com/tcmap/%D9%83%D8%AA%D8%A7%D8%A8%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%D8%A7%D8%AA%20%D8%AC%D9%88%D8%AC%D9%84%20%D8%A7%D9%95%D8%B1%D8%AB%20(1).pdf"
-        },
-        {
-            "id": 1768546703610,
-            "name": "الدليل الاسترشادي لبرنامج ماب ويندو",
-            "type": "PDF",
-            "date": "2026-01-16",
-            "url": "https://storage.googleapis.com/tcmap/%D8%A7%D9%84%D8%AF%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%B1%D8%B4%D8%A7%D8%AF%D9%8A%20%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC%20%D9%85%D8%A7%D8%A8%20%D9%88%D9%8A%D9%86%D8%AF%D9%88%20(1).pdf"
-        }
-    ],
-    "atlases": [
-        {
-            "id": 1768560000000,
-            "title": "أطلس خرائط سلطنة عُمان",
-            "desc": "أطلس شامل يحتوي على خرائط تفصيلية وتاريخية لسلطنة عمان (إصدار 2024)",
-            "url": "https://storage.googleapis.com/tcmap/%D8%A7%D9%94%D8%B7%D9%84%D8%B3%20%D8%B9%D9%8F%D9%85%D8%A7%D9%86.pdf",
-            "img": "https://placehold.co/300x400/0f766e/white?text=Oman+Atlas"
-        }
-    ]
-};
-        // END_INITIAL_DATA
+<section class="sec admin-sec" id="adminBookings" hidden>
+  <div class="wrap">
+    <div class="head"><h2>الحجوزات القادمة</h2><button type="button" class="btn sm" data-act="csv">تنزيل بصيغة Excel (CSV)</button></div>
+    <div class="table-wrap"><table><thead><tr><th>اليوم</th><th>الوقت</th><th>المعمل</th><th>الاسم والجهة</th><th>الهاتف</th><th>العدد</th><th>الغرض والأدوات</th><th></th></tr></thead><tbody id="bookingRows"></tbody></table></div>
+  </div>
+</section>
 
-        // Load data from LocalStorage
-        // UPDATED: Changed storage key to force refresh of data
-        // CHANGED v11 TO v12 TO FORCE UPDATE FOR ALL USERS
-        let appData = JSON.parse(localStorage.getItem('technoMapData_v12')) || defaultData;
-        
-        let isAdmin = false;
-        let currentFolderId = null; 
+<section class="sec" id="library">
+  <div class="wrap">
+    <div class="head"><h2>المكتبة المرئية والشروحات</h2><span class="row"><button type="button" class="btn sm add" data-add="folder">مجلد جديد</button><button type="button" class="btn sm add" data-add="videos">إضافة فيديو</button></span></div>
+    <div class="chips" id="folderTabs" role="group" aria-label="مجلدات الشروحات"></div>
+    <ol class="videos" id="videoList"></ol>
+  </div>
+</section>
 
-        function saveData() {
-            localStorage.setItem('technoMapData_v12', JSON.stringify(appData));
-            renderAll();
-        }
+<section class="sec tint" id="atlases">
+  <div class="wrap">
+    <div class="head"><h2>الخرائط والأطالس</h2><button type="button" class="btn sm add" data-add="atlases">إضافة أطلس</button></div>
+    <div class="atlases" id="atlasList"></div>
+  </div>
+</section>
 
-        // --- CORE FUNCTION: Download Updated Code ---
-        function downloadUpdatedCode() {
-            if(!confirm('سيتم تنزيل ملف index.html محدث يحتوي على جميع البيانات الحالية.\nيجب عليك رفع هذا الملف إلى GitHub لتظهر التعديلات للزوار.\nهل تريد المتابعة؟')) return;
+<section class="sec" id="downloads">
+  <div class="wrap">
+    <div class="head"><h2>مركز التحميل</h2><button type="button" class="btn sm add" data-add="files">إضافة ملف</button></div>
+    <ul class="files" id="fileList"></ul>
+  </div>
+</section>
 
-            const htmlContent = document.documentElement.outerHTML;
-            const currentDataString = JSON.stringify(appData, null, 4);
-            
-            // Replace the data inside the START/END markers
-            // This effectively "saves to programming"
-            const updatedHtml = htmlContent.replace(
-                /\/\/ START_INITIAL_DATA[\s\S]*?\/\/ END_INITIAL_DATA/,
-                `// START_INITIAL_DATA\n        const defaultData = ${currentDataString};\n        // END_INITIAL_DATA`
-            );
+<section class="ach" id="achievements">
+  <div class="wrap">
+    <div class="head"><h2>إنجازات الفريق</h2><button type="button" class="btn sm add" data-add="achievements">إضافة إنجاز</button></div>
+    <ul id="achList"></ul>
+  </div>
+</section>
 
-            const blob = new Blob([updatedHtml], {type: 'text/html'});
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = 'index.html';
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-        }
+<section class="sec" id="team">
+  <div class="wrap">
+    <div class="head"><div><h2>أعضاء الفريق</h2><p>نخبة من المتخصصين في العلوم الجغرافية</p></div><button type="button" class="btn sm add" data-add="members">إضافة عضو</button></div>
+    <ul class="team" id="teamList"></ul>
+  </div>
+</section>
+</main>
 
-        // --- Render Functions ---
+<footer class="foot">
+  <div class="wrap">
+    <div><strong>تكنو ماب</strong><p>فريق الداخلية لتطبيق التقنيات الجغرافية. نسعى لنشر المعرفة وتعزيز استخدام نظم المعلومات الجغرافية في السلطنة.</p></div>
+    <div class="foot-side"><div id="social"></div><button type="button" class="btn sm add" data-act="editSocial">روابط التواصل</button></div>
+    <p class="copy">© <span id="year"></span> جميع الحقوق محفوظة لفريق تكنو ماب. <span>بيانات التضاريس: Terrain Tiles (SRTM/USGS).</span></p>
+  </div>
+</footer>
 
-        function renderAll() {
-            renderNews();
-            renderTeam();
-            renderVideos();
-            renderAchievements();
-            renderFiles();
-            renderLab();
-            renderAtlases();
-            updateAdminUI();
-        }
+<dialog id="dlg" aria-labelledby="dlgTitle"><div class="dlg-head"><h2 id="dlgTitle"></h2><button type="button" class="icon-btn" data-act="close" aria-label="إغلاق"><svg class="i"><use href="#i-x"/></svg></button></div><div id="dlgBody"></div></dialog>
+<div class="toast" id="toast" role="status"></div>
 
-        function renderNews() {
-            const container = document.getElementById('newsContainer');
-            if (appData.news.length === 0) {
-                container.innerHTML = '<p class="text-center text-gray-500 col-span-3">لا توجد أخبار حالياً.</p>';
-                return;
-            }
-            container.innerHTML = appData.news.map(item => `
-                <div class="bg-white rounded-xl shadow overflow-hidden card-hover relative group">
-                    <img src="${item.img}" alt="${item.title}" class="w-full h-48 object-cover">
-                    <div class="p-6">
-                        <div class="text-sm text-teal-600 mb-2 font-semibold">${item.date}</div>
-                        <h3 class="text-xl font-bold mb-3">${item.title}</h3>
-                        <p class="text-gray-600 line-clamp-3">${item.content}</p>
-                    </div>
-                    ${isAdmin ? `<button onclick="deleteItem('news', ${item.id})" class="absolute top-2 left-2 bg-red-600 text-white w-8 h-8 rounded-full shadow hover:bg-red-700 z-10"><i class="fa-solid fa-trash"></i></button>` : ''}
-                </div>
-            `).join('');
-        }
-
-        function renderTeam() {
-            const container = document.getElementById('teamContainer');
-            container.innerHTML = appData.members.map(member => `
-                <div class="bg-white p-6 rounded-xl shadow text-center relative">
-                    <img src="${member.img}" alt="${member.name}" class="w-24 h-24 rounded-full mx-auto mb-4 border-4 border-teal-50">
-                    <h4 class="font-bold text-lg">${member.name}</h4>
-                    <p class="text-gray-500 text-sm">${member.role}</p>
-                    ${isAdmin ? `<button onclick="deleteItem('members', ${member.id})" class="absolute top-2 left-2 text-red-500 hover:text-red-700"><i class="fa-solid fa-trash"></i></button>` : ''}
-                </div>
-            `).join('');
-        }
-
-        function renderVideos() {
-            const container = document.getElementById('videoContainer');
-            const nav = document.getElementById('videoNav');
-            const addFolderBtn = document.getElementById('addFolderBtn');
-            const addVideoBtn = document.getElementById('addVideoBtn');
-
-            container.innerHTML = '';
-
-            if (currentFolderId === null) {
-                nav.classList.add('hidden');
-                addFolderBtn.classList.remove('hidden'); 
-                addVideoBtn.classList.add('hidden');
-
-                if (appData.videoFolders.length === 0) {
-                    container.innerHTML = '<p class="text-center text-gray-500 col-span-3">لا توجد مجلدات حالياً.</p>';
-                    return;
-                }
-
-                container.innerHTML = appData.videoFolders.map(folder => `
-                    <div onclick="openFolder(${folder.id})" class="bg-white p-8 rounded-xl shadow-md border border-gray-100 folder-card cursor-pointer text-center relative group">
-                        <i class="fa-solid fa-folder text-6xl text-yellow-500 mb-4 group-hover:text-yellow-400 transition"></i>
-                        <h3 class="text-xl font-bold text-gray-800 mb-2">${folder.name}</h3>
-                        <p class="text-gray-500 text-sm">${folder.videos.length} مقطع فيديو</p>
-                        ${isAdmin ? `<button onclick="event.stopPropagation(); deleteFolder(${folder.id})" class="absolute top-2 left-2 text-red-400 hover:text-red-600 opacity-0 group-hover:opacity-100 transition"><i class="fa-solid fa-trash"></i></button>` : ''}
-                    </div>
-                `).join('');
-
-            } else {
-                const folder = appData.videoFolders.find(f => f.id === currentFolderId);
-                if (!folder) { currentFolderId = null; renderVideos(); return; }
-
-                nav.classList.remove('hidden');
-                document.getElementById('currentFolderName').innerText = folder.name;
-                addFolderBtn.classList.add('hidden');
-                addVideoBtn.classList.remove('hidden'); 
-
-                if (folder.videos.length === 0) {
-                    container.innerHTML = '<p class="text-center text-gray-500 col-span-3">هذا المجلد فارغ.</p>';
-                } else {
-                    container.innerHTML = folder.videos.map(video => `
-                        <div class="bg-white rounded-xl overflow-hidden shadow-lg border border-gray-100 relative group">
-                            <div class="relative h-48">
-                                <img src="${video.thumb}" class="w-full h-full object-cover">
-                                <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
-                                    <a href="${video.url}" target="_blank" class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-teal-600 hover:scale-110 transition mx-2" title="مشاهدة">
-                                        <i class="fa-solid fa-play"></i>
-                                    </a>
-                                </div>
-                            </div>
-                            <div class="p-4">
-                                <h3 class="font-bold text-gray-800 mb-2 truncate">${video.title}</h3>
-                                <div class="flex justify-between items-center mt-3 border-t pt-3">
-                                    <a href="${video.url}" target="_blank" class="text-sm text-teal-600 font-semibold hover:underline">
-                                        <i class="fa-solid fa-eye"></i> مشاهدة
-                                    </a>
-                                    ${video.downloadUrl && video.downloadUrl !== '#' ? `
-                                    <a href="${video.downloadUrl}" target="_blank" class="text-sm text-blue-600 font-semibold hover:underline bg-blue-50 px-3 py-1 rounded-full">
-                                        <i class="fa-solid fa-download"></i> تنزيل
-                                    </a>` : '<span class="text-xs text-gray-400">لا يوجد تنزيل</span>'}
-                                </div>
-                            </div>
-                            ${isAdmin ? `<button onclick="deleteVideo(${video.id})" class="absolute top-2 left-2 bg-red-600 text-white w-8 h-8 rounded-full shadow hover:bg-red-700 z-10"><i class="fa-solid fa-trash"></i></button>` : ''}
-                        </div>
-                    `).join('');
-                }
-            }
-            updateAdminUI(); 
-        }
-
-        function openFolder(id) {
-            currentFolderId = id;
-            renderVideos();
-        }
-
-        function backToFolders() {
-            currentFolderId = null;
-            renderVideos();
-        }
-
-        function renderAchievements() {
-            const container = document.getElementById('achievementContainer');
-            container.innerHTML = appData.achievements.map(ach => `
-                <div class="flex items-center gap-4 bg-teal-800 p-4 rounded-lg relative">
-                    <i class="fa-solid fa-trophy text-yellow-400 text-2xl"></i>
-                    <span class="font-semibold text-lg">${ach.title}</span>
-                    ${isAdmin ? `<button onclick="deleteItem('achievements', ${ach.id})" class="absolute left-4 text-red-300 hover:text-red-100"><i class="fa-solid fa-trash"></i></button>` : ''}
-                </div>
-            `).join('');
-        }
-
-        function renderFiles() {
-            const container = document.getElementById('fileContainer');
-            container.innerHTML = appData.files.map(file => `
-                <tr>
-                    <td class="px-6 py-4 whitespace-nowrap">
-                        <div class="flex items-center">
-                            <div class="flex-shrink-0 h-10 w-10 text-teal-600 text-2xl flex items-center justify-center">
-                                <i class="fa-solid fa-file-${file.type === 'PDF' ? 'pdf' : 'lines'}"></i>
-                            </div>
-                            <div class="mr-4">
-                                <div class="text-sm font-medium text-gray-900">${file.name}</div>
-                            </div>
-                        </div>
-                    </td>
-                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${file.type}</td>
-                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${file.date}</td>
-                    <td class="px-6 py-4 whitespace-nowrap text-center">
-                        <a href="${file.url}" target="_blank" class="text-teal-600 hover:text-teal-900 font-bold flex items-center justify-center gap-1">
-                            <i class="fa-solid fa-download"></i> <span>تنزيل</span>
-                        </a>
-                    </td>
-                    <td class="px-6 py-4 whitespace-nowrap text-center admin-only ${isAdmin ? '' : 'hidden'}">
-                        <button onclick="deleteItem('files', ${file.id})" class="text-red-600 hover:text-red-900"><i class="fa-solid fa-trash"></i></button>
-                    </td>
-                </tr>
-            `).join('');
-        }
-
-        // --- Lab Render Functions ---
-        function renderLab() {
-            // Hours & Location
-            document.getElementById('labHours').innerHTML = appData.lab.hours.split('\n').map(line => `<li>${line}</li>`).join('');
-            document.getElementById('labLocation').innerText = appData.lab.location;
-
-            // Lab News
-            const newsContainer = document.getElementById('labNewsContainer');
-            if (appData.lab.news.length === 0) {
-                newsContainer.innerHTML = '<p class="text-gray-500 text-sm text-center">لا توجد أخبار للمعمل حالياً</p>';
-            } else {
-                newsContainer.innerHTML = appData.lab.news.map(item => `
-                    <div class="border-r-2 border-blue-500 pr-3 relative group">
-                        <h4 class="font-bold text-sm text-gray-800">${item.title}</h4>
-                        <span class="text-xs text-gray-400 block mb-1">${item.date}</span>
-                        <p class="text-sm text-gray-600">${item.content}</p>
-                        ${isAdmin ? `<button onclick="deleteLabItem('news', ${item.id})" class="absolute top-0 left-0 text-red-400 hover:text-red-600 opacity-0 group-hover:opacity-100"><i class="fa-solid fa-trash"></i></button>` : ''}
-                    </div>
-                `).join('');
-            }
-
-            // Inventory
-            const inventoryContainer = document.getElementById('inventoryContainer');
-            if (appData.lab.inventory.length === 0) {
-                inventoryContainer.innerHTML = '<tr><td colspan="5" class="text-center py-4 text-gray-500">لا توجد مقتنيات مضافة بعد</td></tr>';
-            } else {
-                inventoryContainer.innerHTML = appData.lab.inventory.map(item => `
-                    <tr>
-                        <td class="px-6 py-4 whitespace-nowrap text-center">
-                            <img src="${item.img}" class="w-12 h-12 object-cover rounded shadow-sm mx-auto">
-                        </td>
-                        <td class="px-6 py-4 whitespace-nowrap text-sm font-bold text-gray-900">${item.name}</td>
-                        <td class="px-6 py-4 text-sm text-gray-500 max-w-xs truncate" title="${item.desc}">${item.desc}</td>
-                        <td class="px-6 py-4 whitespace-nowrap text-center">
-                            <span class="bg-blue-100 text-blue-800 text-xs font-bold px-2 py-1 rounded-full">${item.count}</span>
-                        </td>
-                        <td class="px-6 py-4 whitespace-nowrap text-center admin-only ${isAdmin ? '' : 'hidden'}">
-                            <button onclick="deleteLabItem('inventory', ${item.id})" class="text-red-600 hover:text-red-900"><i class="fa-solid fa-trash"></i></button>
-                        </td>
-                    </tr>
-                `).join('');
-            }
-        }
-
-        // --- Atlases Render Function ---
-        function renderAtlases() {
-            const container = document.getElementById('atlasesContainer');
-            if (!appData.atlases || appData.atlases.length === 0) {
-                container.innerHTML = '<p class="text-center text-gray-500 col-span-4">لا توجد أطالس مضافة حالياً.</p>';
-                return;
-            }
-            container.innerHTML = appData.atlases.map(atlas => `
-                <div class="bg-white rounded-xl shadow-lg overflow-hidden border border-gray-100 relative group card-hover">
-                    <div class="h-64 bg-gray-200 relative overflow-hidden">
-                        <img src="${atlas.img}" alt="${atlas.title}" class="w-full h-full object-cover">
-                        <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
-                            <a href="${atlas.url}" target="_blank" class="bg-white text-indigo-700 font-bold py-2 px-6 rounded-full hover:bg-indigo-50 shadow-lg transform translate-y-4 group-hover:translate-y-0 transition">
-                                <i class="fa-solid fa-book-open ml-2"></i> تصفح الأطلس
-                            </a>
-                        </div>
-                    </div>
-                    <div class="p-5">
-                        <h3 class="text-lg font-bold text-gray-800 mb-2">${atlas.title}</h3>
-                        <p class="text-sm text-gray-600 line-clamp-3">${atlas.desc}</p>
-                    </div>
-                    ${isAdmin ? `<button onclick="deleteItem('atlases', ${atlas.id})" class="absolute top-2 left-2 bg-red-600 text-white w-8 h-8 rounded-full shadow hover:bg-red-700 z-10"><i class="fa-solid fa-trash"></i></button>` : ''}
-                </div>
-            `).join('');
-        }
-
-        // --- Admin & Logic ---
-
-        function toggleAdminLogin() {
-            const modal = document.getElementById('loginModal');
-            modal.classList.toggle('opacity-0');
-            modal.classList.toggle('pointer-events-none');
-        }
-
-        function checkLogin() {
-            const pass = document.getElementById('adminPassword').value;
-            if (pass === 'admin123') { // Updated Password
-                isAdmin = true;
-                toggleAdminLogin();
-                document.getElementById('adminBtn').classList.add('hidden');
-                document.getElementById('adminControls').classList.remove('hidden');
-                document.getElementById('adminPanel').classList.remove('hidden');
-                renderAll();
-                alert('مرحباً بك في لوحة الإدارة\nهام: لحفظ التعديلات على GitHub، استخدم زر "حفظ وتنزيل التحديث" قبل الخروج.');
-            } else {
-                document.getElementById('loginError').classList.remove('hidden');
-            }
-        }
-
-        function logout() {
-            isAdmin = false;
-            document.getElementById('adminBtn').classList.remove('hidden');
-            document.getElementById('adminControls').classList.add('hidden');
-            document.getElementById('adminPanel').classList.add('hidden');
-            renderAll();
-        }
-
-        function updateAdminUI() {
-            const adminElements = document.querySelectorAll('.admin-only');
-            adminElements.forEach(el => {
-                if (!isAdmin) {
-                    el.classList.add('hidden');
-                } else {
-                    if (el.id === 'addFolderBtn') {
-                         if(currentFolderId === null) el.classList.remove('hidden');
-                    } else if (el.id === 'addVideoBtn') {
-                         if(currentFolderId !== null) el.classList.remove('hidden');
-                    } else {
-                        el.classList.remove('hidden');
-                    }
-                }
-            });
-        }
-
-        function deleteItem(category, id) {
-            if(confirm('هل أنت متأكد من الحذف؟')) {
-                appData[category] = appData[category].filter(item => item.id !== id);
-                saveData();
-            }
-        }
-
-        function deleteFolder(id) {
-            if(confirm('هل أنت متأكد من حذف المجلد وكافة محتوياته؟')) {
-                appData.videoFolders = appData.videoFolders.filter(f => f.id !== id);
-                saveData();
-            }
-        }
-
-        function deleteVideo(videoId) {
-            if(confirm('هل أنت متأكد من حذف الفيديو؟')) {
-                const folder = appData.videoFolders.find(f => f.id === currentFolderId);
-                if(folder) {
-                    folder.videos = folder.videos.filter(v => v.id !== videoId);
-                    saveData();
-                }
-            }
-        }
-
-        function deleteLabItem(type, id) {
-            if(confirm('هل أنت متأكد من الحذف؟')) {
-                appData.lab[type] = appData.lab[type].filter(item => item.id !== id);
-                saveData();
-            }
-        }
-
-        // --- Add Items Modal Logic ---
-        let currentCategory = '';
-
-        function openModal(type) {
-            const modal = document.getElementById('inputModal');
-            const content = document.getElementById('modalContent');
-            const title = document.getElementById('modalTitle');
-            
-            modal.classList.remove('opacity-0', 'pointer-events-none');
-            
-            let html = '';
-            
-            if (type === 'newsModal') {
-                currentCategory = 'news';
-                title.innerText = 'إضافة خبر جديد';
-                html = `
-                    <input type="text" id="inpTitle" placeholder="عنوان الخبر" class="w-full border p-2 rounded mb-3">
-                    <textarea id="inpContent" placeholder="تفاصيل الخبر" class="w-full border p-2 rounded mb-3" rows="3"></textarea>
-                    <input type="text" id="inpImgUrl" placeholder="رابط صورة الخبر (اختياري)" class="w-full border p-2 rounded mb-3 text-sm">
-                    <input type="text" id="inpDate" placeholder="التاريخ (YYYY-MM-DD)" value="${new Date().toISOString().split('T')[0]}" class="w-full border p-2 rounded mb-3">
-                    <button onclick="submitItem()" class="bg-teal-600 text-white px-4 py-2 rounded w-full">حفظ</button>
-                `;
-            } else if (type === 'memberModal') {
-                currentCategory = 'members';
-                title.innerText = 'إضافة عضو جديد';
-                html = `
-                    <input type="text" id="inpName" placeholder="الاسم" class="w-full border p-2 rounded mb-3">
-                    <input type="text" id="inpRole" placeholder="المسمى الوظيفي" class="w-full border p-2 rounded mb-3">
-                    <button onclick="submitItem()" class="bg-teal-600 text-white px-4 py-2 rounded w-full">حفظ</button>
-                `;
-            } else if (type === 'folderModal') {
-                currentCategory = 'folder';
-                title.innerText = 'إنشاء مجلد جديد';
-                html = `
-                    <input type="text" id="inpTitle" placeholder="اسم المجلد" class="w-full border p-2 rounded mb-3">
-                    <button onclick="submitItem()" class="bg-blue-600 text-white px-4 py-2 rounded w-full">إنشاء</button>
-                `;
-            } else if (type === 'videoModal') {
-                currentCategory = 'videos';
-                title.innerText = 'إضافة فيديو داخل المجلد';
-                html = `
-                    <input type="text" id="inpTitle" placeholder="عنوان الفيديو" class="w-full border p-2 rounded mb-3">
-                    <input type="text" id="inpUrl" placeholder="رابط المشاهدة (Youtube / Google Cloud)" class="w-full border p-2 rounded mb-3 text-sm">
-                    <input type="text" id="inpDownloadUrl" placeholder="رابط التحميل (مثال: Google Cloud Storage Link)" class="w-full border p-2 rounded mb-3 text-sm">
-                    <button onclick="submitItem()" class="bg-green-600 text-white px-4 py-2 rounded w-full">حفظ</button>
-                `;
-            } else if (type === 'achievementModal') {
-                currentCategory = 'achievements';
-                title.innerText = 'إضافة إنجاز';
-                html = `
-                    <input type="text" id="inpTitle" placeholder="وصف الإنجاز" class="w-full border p-2 rounded mb-3">
-                    <button onclick="submitItem()" class="bg-teal-600 text-white px-4 py-2 rounded w-full">حفظ</button>
-                `;
-            } else if (type === 'fileModal') {
-                currentCategory = 'files';
-                title.innerText = 'إضافة ملف';
-                html = `
-                    <input type="text" id="inpName" placeholder="اسم الملف" class="w-full border p-2 rounded mb-3">
-                    <select id="inpType" class="w-full border p-2 rounded mb-3">
-                        <option value="PDF">PDF</option>
-                        <option value="DOCX">DOCX</option>
-                        <option value="XLSX">XLSX</option>
-                        <option value="OTHER">أخرى</option>
-                    </select>
-                    <input type="text" id="inpUrl" placeholder="رابط التحميل (Google Cloud Storage / Drive)" class="w-full border p-2 rounded mb-3 text-sm">
-                    <button onclick="submitItem()" class="bg-teal-600 text-white px-4 py-2 rounded w-full">حفظ</button>
-                `;
-            } else if (type === 'labNewsModal') {
-                currentCategory = 'lab_news';
-                title.innerText = 'إضافة خبر للمعمل';
-                html = `
-                    <input type="text" id="inpTitle" placeholder="عنوان الخبر" class="w-full border p-2 rounded mb-3">
-                    <textarea id="inpContent" placeholder="تفاصيل الخبر" class="w-full border p-2 rounded mb-3" rows="3"></textarea>
-                    <input type="text" id="inpDate" placeholder="التاريخ" value="${new Date().toISOString().split('T')[0]}" class="w-full border p-2 rounded mb-3">
-                    <button onclick="submitItem()" class="bg-blue-600 text-white px-4 py-2 rounded w-full">نشر</button>
-                `;
-            } else if (type === 'inventoryModal') {
-                currentCategory = 'inventory';
-                title.innerText = 'إضافة مقتنى للمعمل';
-                html = `
-                    <input type="text" id="inpName" placeholder="اسم الجهاز / الأداة" class="w-full border p-2 rounded mb-3">
-                    <textarea id="inpDesc" placeholder="شرح مبسط" class="w-full border p-2 rounded mb-3" rows="2"></textarea>
-                    <input type="number" id="inpCount" placeholder="العدد المتوفر" class="w-full border p-2 rounded mb-3">
-                    <input type="text" id="inpImgUrl" placeholder="رابط الصورة (اختياري)" class="w-full border p-2 rounded mb-3 text-sm">
-                    <button onclick="submitItem()" class="bg-blue-600 text-white px-4 py-2 rounded w-full">إضافة</button>
-                `;
-            } else if (type === 'atlasModal') {
-                currentCategory = 'atlases';
-                title.innerText = 'إضافة أطلس جديد';
-                html = `
-                    <input type="text" id="inpTitle" placeholder="عنوان الأطلس" class="w-full border p-2 rounded mb-3">
-                    <textarea id="inpDesc" placeholder="وصف الأطلس" class="w-full border p-2 rounded mb-3" rows="3"></textarea>
-                    <input type="text" id="inpUrl" placeholder="رابط الأطلس (PDF)" class="w-full border p-2 rounded mb-3 text-sm">
-                    <input type="text" id="inpImgUrl" placeholder="رابط صورة الغلاف (اختياري)" class="w-full border p-2 rounded mb-3 text-sm">
-                    <button onclick="submitItem()" class="bg-indigo-600 text-white px-4 py-2 rounded w-full">حفظ</button>
-                `;
-            }
-            
-            content.innerHTML = html;
-        }
-
-        function editLabInfo(field) {
-            const newVal = prompt('أدخل النص الجديد:');
-            if (newVal) {
-                appData.lab[field] = newVal;
-                saveData();
-            }
-        }
-
-        function closeModal() {
-            document.getElementById('inputModal').classList.add('opacity-0', 'pointer-events-none');
-        }
-
-        function submitItem() {
-            const id = Date.now(); 
-            let newItem = { id };
-
-            // Handle Folder Creation
-            if (currentCategory === 'folder') {
-                const name = document.getElementById('inpTitle').value;
-                if (!name) return alert('الرجاء كتابة اسم المجلد');
-                appData.videoFolders.push({
-                    id: id,
-                    name: name,
-                    videos: []
-                });
-                saveData();
-                closeModal();
-                return;
-            }
-
-            // Handle specific categories
-            if (currentCategory === 'news') {
-                newItem.title = document.getElementById('inpTitle').value;
-                newItem.content = document.getElementById('inpContent').value;
-                newItem.date = document.getElementById('inpDate').value;
-                const imgUrl = document.getElementById('inpImgUrl').value;
-                newItem.img = imgUrl ? imgUrl : 'https://placehold.co/600x400/0f766e/white?text=News';
-            } else if (currentCategory === 'members') {
-                newItem.name = document.getElementById('inpName').value;
-                newItem.role = document.getElementById('inpRole').value;
-                newItem.img = `https://ui-avatars.com/api/?name=${newItem.name}&background=random`;
-            } else if (currentCategory === 'videos') {
-                if (currentFolderId === null) return alert('خطأ: يجب فتح مجلد أولاً');
-                const folder = appData.videoFolders.find(f => f.id === currentFolderId);
-                
-                const title = document.getElementById('inpTitle').value;
-                const url = document.getElementById('inpUrl').value || '#';
-                const dlUrl = document.getElementById('inpDownloadUrl').value || '#';
-                
-                if(!title) return alert('الرجاء كتابة العنوان');
-                
-                folder.videos.push({
-                    id: id,
-                    title: title,
-                    url: url,
-                    downloadUrl: dlUrl,
-                    thumb: 'https://placehold.co/400x250/333/fff?text=Video'
-                });
-                
-                saveData();
-                closeModal();
-                return;
-
-            } else if (currentCategory === 'achievements') {
-                newItem.title = document.getElementById('inpTitle').value;
-            } else if (currentCategory === 'files') {
-                newItem.name = document.getElementById('inpName').value;
-                newItem.type = document.getElementById('inpType').value;
-                newItem.date = new Date().toISOString().split('T')[0];
-                const urlVal = document.getElementById('inpUrl').value;
-                newItem.url = urlVal ? urlVal : '#';
-            } else if (currentCategory === 'lab_news') {
-                newItem.title = document.getElementById('inpTitle').value;
-                newItem.content = document.getElementById('inpContent').value;
-                newItem.date = document.getElementById('inpDate').value;
-                appData.lab.news.unshift(newItem);
-                saveData();
-                closeModal();
-                return;
-            } else if (currentCategory === 'inventory') {
-                newItem.name = document.getElementById('inpName').value;
-                newItem.desc = document.getElementById('inpDesc').value;
-                newItem.count = document.getElementById('inpCount').value;
-                const img = document.getElementById('inpImgUrl').value;
-                newItem.img = img ? img : 'https://placehold.co/100x100/eee/333?text=Tool';
-                appData.lab.inventory.push(newItem);
-                saveData();
-                closeModal();
-                return;
-            } else if (currentCategory === 'atlases') {
-                newItem.title = document.getElementById('inpTitle').value;
-                newItem.desc = document.getElementById('inpDesc').value;
-                newItem.url = document.getElementById('inpUrl').value;
-                const img = document.getElementById('inpImgUrl').value;
-                newItem.img = img ? img : 'https://placehold.co/300x400/0f766e/white?text=Atlas';
-                
-                if (!appData.atlases) appData.atlases = [];
-                appData.atlases.push(newItem);
-                saveData();
-                closeModal();
-                return;
-            }
-
-            if ((currentCategory !== 'achievements' && !newItem.name && !newItem.title) || (currentCategory === 'achievements' && !newItem.title)) {
-                 return alert('الرجاء تعبئة البيانات');
-            }
-
-            if (appData[currentCategory]) {
-                appData[currentCategory].unshift(newItem); 
-            }
-            saveData();
-            closeModal();
-        }
-
-        renderAll();
-
-    </script>
+<script src="firebase-config.js"></script>
+<script src="content.js"></script>
+<script src="assets/vendor/firebase.js"></script>
+<script src="assets/js/app.js"></script>
 </body>
 </html>
