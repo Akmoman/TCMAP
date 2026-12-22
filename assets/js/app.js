@@ -211,15 +211,18 @@ function dropIfTaken() {
   for (let h = sel.from; h < sel.to; h++) if (!isFree(sel.date, h)) { sel = null; $('formErr').textContent = 'حُجز الوقت الذي اخترته قبل قليل. اختر وقتًا آخر.'; return; }
 }
 let saving = false;
+const NO_SLOTS = 'تعذّر تحميل مواعيد الحجز. تحقق من اتصال الإنترنت وحدّث الصفحة بعد قليل.';
+let slotsT;
 function watchSlots() {
   if (!online) return;
+  clearTimeout(slotsT); slotsT = setTimeout(() => { if (!slotsReady) showNotice(NO_SLOTS); }, 10000);
   unsubSlots?.(); slotsReady = false; slots = new Set();
   const ds = weekDays();
   unsubSlots = FB.onSnapshot(FB.query(FB.collection(db, 'slots'), FB.where('date', '>=', ds[0]), FB.where('date', '<=', ds[4])), s => {
-    slots = new Set(s.docs.map(d => d.id)); slotsReady = true;
+    slots = new Set(s.docs.map(d => d.id)); slotsReady = true; $('bookingNotice').hidden = true;
     if (!saving) dropIfTaken();
     renderWeek();
-  }, e => { console.error(e); showNotice('تعذّر تحميل مواعيد الحجز. حدّث الصفحة بعد قليل.'); });
+  }, e => { console.error(e); showNotice(NO_SLOTS); });
   renderWeek();
 }
 function showNotice(t) { $('bookingNotice').textContent = t; $('bookingNotice').hidden = false; }
